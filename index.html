@@ -193,7 +193,7 @@
                     <div id="hero-buttons" class="pt-4 flex flex-col sm:flex-row gap-4">
                         <a id="hero-book-btn" href="#section-contact" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 btn-accent font-title font-bold text-base uppercase tracking-wider rounded-xl transition-transform active:scale-95">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 0 002 2z"></path>
                             </svg>
                             <span id="hero-book-text">Book Now</span>
                         </a>
@@ -376,7 +376,7 @@
             <!-- Sub-bagian Video Collective -->
             <div id="collective-videos-block" class="space-y-4 pt-2">
                 <h3 id="collective-videos-heading" class="font-title font-bold text-xl uppercase tracking-wide text-textMain">Collective Videos & Aftermovies</h3>
-                <div id="collective-videos-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+                <div id="collective-videos-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6"></div>
             </div>
 
         </div>
@@ -673,6 +673,21 @@
                         objectPosition: "center center"
                     },
                     {
+                        url: "2 (1).jpeg",
+                        caption: "",
+                        objectPosition: "center center"
+                    },
+                    {
+                        url: "2 (2).jpeg",
+                        caption: "",
+                        objectPosition: "center center"
+                    },
+                    {
+                        url: "2 (3).jpeg",
+                        caption: "",
+                        objectPosition: "center center"
+                    },
+                    {
                         url: "1 (6).PNG",
                         caption: "",
                         objectPosition: "center center"
@@ -807,18 +822,29 @@
                 ],
 
                 // --- PENGATURAN VIDEO-VIDEO COLLECTIVE ---
-                videosTitle: "PART OF COLLECTIVE",
-                // Jumlah kolom video di layar laptop (Pilihan angka: 1, 2, atau 3)
-                videoColumns: 1,
-                // Pilihan rasio pemutar video: "16/9" (Landscape) atau "9/16" (Reels / TikTok / Shorts)
-                videoAspectRatio: "16/9",
+                videosTitle: "PERFORMANCE HIGHLIGHTS",
+                // Jumlah kolom video di layar laptop (3 berjajar ke samping di desktop, 3 ke bawah di HP)
+                videoColumns: 3,
+                // Rasio pemutar video: "9/16" menyesuaikan format video vertikal
+                videoAspectRatio: "9/16",
                 videos: [
                     {
-                        // Pilihan type: "local" (file .mp4 di folder kamu) atau "youtube" (link embed YouTube)
                         type: "local",
-                        title: "LIVESET AHONG",
-                        url: "23.mp4",
-                        poster: "D.jpeg" // Gambar thumbnail sebelum video diputar
+                        title: "TASIXTEEN — KOPILOGI",
+                        url: "1.mp4",
+                        poster: ""
+                    },
+                    {
+                        type: "local",
+                        title: "THE DAYS — LIVE SET",
+                        url: "2.mp4",
+                        poster: ""
+                    },
+                    {
+                        type: "local",
+                        title: "KOPILOGI SESSION",
+                        url: "3.mp4",
+                        poster: ""
                     }
                 ]
             },
@@ -1241,11 +1267,11 @@
                         collVideosBlock.classList.add('hidden');
                     } else {
                         collVideosBlock.classList.remove('hidden');
-                        const vidColCount = collective.videoColumns || 2;
+                        const vidColCount = collective.videoColumns || 3;
                         const vidLgColsClass = vidColCount === 1 ? 'lg:grid-cols-1' : vidColCount === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2';
                         collVideosGrid.className = `grid grid-cols-1 ${vidLgColsClass} gap-6`;
 
-                        const vidAspectClass = collective.videoAspectRatio === '9/16' ? 'aspect-[9/16] max-w-sm mx-auto w-full' : 'aspect-video w-full';
+                        const vidAspectClass = collective.videoAspectRatio === '9/16' ? 'aspect-[9/16] w-full' : 'aspect-video w-full';
 
                         collVideosGrid.innerHTML = collVideos.map(vid => {
                             const isYoutube = (vid.type || '').toLowerCase() === 'youtube';
